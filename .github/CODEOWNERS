@@ -5,4 +5,4 @@
 /.github/                           @espin086
 /deploy/                            @espin086
 /openspec/                          @espin086
-/src/project_template/telemetry.py  @espin086
+/src/propertybot/telemetry.py  @espin086

@@ -18,7 +18,7 @@ Callers see errors until the previous version runs again.
 
 ```bash
 git log --oneline -5
-project-template --version
+propertybot --version
 ```
 
 Pick the last commit or tag that was healthy.
@@ -41,7 +41,7 @@ Then open an issue to fix forward on a branch. Do not commit to `main`.
 ## Verify
 
 ```bash
-project-template --version
+propertybot --version
 ```
 
 The output is the previous version's number, and `curl -s http://127.0.0.1:8000/healthz`

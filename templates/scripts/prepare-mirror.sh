@@ -4,7 +4,7 @@ set -euo pipefail
 source_dir=$(cd "$1" && pwd)
 target_dir=$(cd "$2" && pwd)
 repo=$3
-case "$repo" in context-lake|project-template) ;; *) exit 2 ;; esac
+case "$repo" in context-lake|propertybot) ;; *) exit 2 ;; esac
 sha=$(git -C "$source_dir" rev-parse HEAD)
 cd "$target_dir"
 [ -z "$(git status --porcelain)" ] || { echo 'Destination checkout is dirty'; exit 1; }
@@ -19,7 +19,7 @@ trap 'rm -f "$index_dir/index" "$index_dir/modules"; rmdir "$index_dir"' EXIT
 snapshot_tree() {
   local revision=$1 blob
   GIT_INDEX_FILE="$index_dir/index" git read-tree "$revision"
-  if [ "$repo" = project-template ]; then
+  if [ "$repo" = propertybot ]; then
     git show "$revision:.gitmodules" > "$index_dir/modules"
     test "$(git config -f "$index_dir/modules" --get submodule.context-lake.url)" = 'https://github.com/espin086/context-lake.git'
     git config -f "$index_dir/modules" submodule.context-lake.url 'https://github.com/espin086/context-lake.git'

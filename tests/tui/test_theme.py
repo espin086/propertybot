@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 from textual.theme import Theme
 
-from project_template.tui import theme as house
-from project_template.tui.app import TuiApp
+from propertybot.tui import theme as house
+from propertybot.tui.app import TuiApp
 
 TUI = Path(house.__file__).parent
 LAYERS = ("background", "surface", "panel")

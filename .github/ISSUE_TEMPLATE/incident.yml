@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Start with the [incident runbook](https://github.com/espin086/project-template/blob/main/docs/runbooks/incident.md).
+        Start with the [incident runbook](https://github.com/espin086/propertybot/blob/main/docs/runbooks/incident.md).
         Stabilize first and fill in the rest as you learn it.
   - type: dropdown
     id: severity
@@ -39,4 +39,4 @@ body:
     id: version
     attributes:
       label: Version in use
-      description: Output of `project-template --version`.
+      description: Output of `propertybot --version`.

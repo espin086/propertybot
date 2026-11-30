@@ -15,7 +15,7 @@ Who is affected and what they cannot do.
 Commands that confirm the symptom and narrow the cause, with the output that means "healthy".
 
 ```bash
-project-template --version
+propertybot --version
 ```
 
 ## Fix

@@ -2,7 +2,7 @@
 
 Why this exists: two repositories carried the same project template, so a fix landed in one
 and not the other. This table is the review step before anything is ported (design D8). It
-lists every tracked file that differs between this repository (`espin086/project-template`,
+lists every tracked file that differs between this repository (`espin086/propertybot`,
 "this") and the archived `espin086/template-python-cli` ("personal"), and every file that
 exists on one side only.
 
@@ -66,7 +66,7 @@ skip for bot pull requests), so the personal copy does not win either one.
 | `.github/workflows/claude-review.yml` | this | B3 | Already skips without a key and keeps comment runs from cancelling each other. B3 rewords the lake steps. |
 | `.github/workflows/pr-gates.yml` | merge | A2 | Personal adds the issue count step, `PR_BODY` and `issues: read`; this repository's bot note stays. |
 | `.github/workflows/release.yml` | this | A6 | Has the runtime cache rebuild. A6 changes the image namespace. |
-| `.github/workflows/template-sync.yml` | this | A6 | A6 points the source at `espin086/project-template`. |
+| `.github/workflows/template-sync.yml` | this | A6 | A6 points the source at `espin086/propertybot`. |
 | `.pre-commit-config.yaml` | this | B2 | Excludes the lake folder from formatters. B2 adds the gitlink guard. |
 | `.templatesyncignore` | this | B1 | Keeps `context-lake`. B1 drops `.gitmodules` from the list. |
 | `AGENTS.md` | merge | A3 | Personal adds the every-PR-closes-an-issue bullet. This repository's settings and cloud bullets stay. |

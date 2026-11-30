@@ -17,18 +17,18 @@ Until it runs, nothing serves requests. Callers of `/healthz` and `/hello` get a
 
 ```bash
 git log --oneline -3
-project-template --version
+propertybot --version
 make check
 ```
 
-`make check` passes, and the version matches `src/project_template/__about__.py`.
+`make check` passes, and the version matches `src/propertybot/__about__.py`.
 
 ## Fix
 
 Local path:
 
 1. `uv sync --locked --all-extras`
-2. `project-template serve --port 8000`
+2. `propertybot serve --port 8000`
 
 Container path (needs Docker):
 

@@ -1,0 +1,16 @@
+{
+  "address": "123 Example St, Cleveland, OH (made-up listing)",
+  "purchase_price": 60000,
+  "monthly_rent": 1100,
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "square_feet": 1000,
+  "after_repair_value": 110000,
+  "annual_property_taxes": 1200,
+  "annual_insurance": 600,
+  "condition": "old/dated",
+  "description_tags": [
+    "new roof",
+    "old a/c"
+  ]
+}

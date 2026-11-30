@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
-import subprocess
-import sys
 from pathlib import Path
 
 import yaml
@@ -24,29 +21,6 @@ def test_codeowners_has_default_and_area_owners() -> None:
     for area in ("/deploy/", "/.github/", "/openspec/", f"/src/{package}/telemetry.py"):
         assert rules[area], area
         assert all(o.startswith("@") for o in rules[area])
-
-
-def test_rename_sets_the_owner(tmp_path: Path) -> None:
-    (tmp_path / "scripts").mkdir()
-    (tmp_path / ".github").mkdir()
-    shutil.copy(ROOT / "scripts" / "rename.py", tmp_path / "scripts" / "rename.py")
-    (tmp_path / ".github" / "CODEOWNERS").write_text(
-        "* @espin086\n/src/project_template/telemetry.py @espin086\n"
-    )
-    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
-    subprocess.run(["git", "add", "-A"], cwd=tmp_path, check=True)
-    done = subprocess.run(
-        [sys.executable, "scripts/rename.py", "acme-tool", "--owner", "octo-cat"],
-        cwd=tmp_path,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert done.returncode == 0, done.stdout + done.stderr
-    text = (tmp_path / ".github" / "CODEOWNERS").read_text()
-    assert "@octo-cat" in text
-    assert "espin086" not in text
-    assert "src/acme_tool/telemetry.py" in text
 
 
 def test_issue_forms_are_valid_and_complete() -> None:

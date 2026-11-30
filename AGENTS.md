@@ -1,6 +1,6 @@
-# project-template
+# propertybot
 
-Python CLI + library. Pure logic in `src/project_template/core/`, the public API at the package
+Python CLI + library. Pure logic in `src/propertybot/core/`, the public API at the package
 root, and four thin adapters: `cli/` (always), `rest/` (extra `api`), `mcp_server/` (extra `mcp`),
 `tui/` (extra `tui`; colors only in `tui/theme.py`, practices in `docs/TUI.md`).
 Spec-driven: no major change without an OpenSpec change folder. Design memory, when a project has
@@ -34,7 +34,7 @@ openspec new change <slug>   # start a change (or /propose)
 - Every scenario in a spec delta has a test that names it. Math and logic tested against known
   answers, never live data (`@pytest.mark.network` for the rest).
 - `CHANGELOG.md` `[Unreleased]` gets a line for every user-visible change.
-- Release = bump `src/project_template/__about__.py` + CHANGELOG section + merge. Nothing manual.
+- Release = bump `src/propertybot/__about__.py` + CHANGELOG section + merge. Nothing manual.
 - Secrets never enter the repo or a prompt. Agent-specific settings are not universal controls.
 - Every PR closes a GitHub issue: `Closes #<n>` in the body, fixes and releases included.
   No issue yet? Create it first (`gh issue create`). A planning PR closes its `Plan:`

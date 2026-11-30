@@ -44,7 +44,7 @@ def test_render_matches_known_answer() -> None:
 
 @pytest.mark.parametrize(
     ("distribution", "expected"),
-    [("project-template", "ProjectTemplate"), ("demo_tool", "DemoTool"), ("solo", "Solo")],
+    [("propertybot", "Propertybot"), ("demo_tool", "DemoTool"), ("solo", "Solo")],
 )
 def test_class_name_is_camel_case_of_the_distribution(distribution: str, expected: str) -> None:
     assert brew.class_name(distribution) == expected

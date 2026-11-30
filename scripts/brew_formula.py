@@ -7,7 +7,7 @@ requirements file exported from ``uv.lock``, then installs the project's own sdi
     uv export --locked --no-dev --no-emit-project --all-extras --no-header \
         --format requirements-txt > requirements.txt
     python scripts/brew_formula.py --version 1.2.3 --sdist-url URL --sha256 HEX \
-        --requirements requirements.txt > Formula/project-template.rb
+        --requirements requirements.txt > Formula/propertybot.rb
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ end
 
 
 def class_name(distribution: str) -> str:
-    """CamelCase class name Homebrew expects: ``project-template`` -> ``ProjectTemplate``."""
+    """CamelCase class name Homebrew expects: ``propertybot`` -> ``Propertybot``."""
     return "".join(part.capitalize() for part in re.split(r"[-_.]+", distribution) if part)
 
 

@@ -3,7 +3,7 @@ change: 0007-terminal-ui
 milestone: template v0.3.0
 depends_on: [0005-one-template-every-surface]
 status: implemented
-issue: https://github.com/espin086/project-template/issues/48
+issue: https://github.com/espin086/propertybot/issues/48
 ---
 
 # 0007: A terminal UI with standard colors

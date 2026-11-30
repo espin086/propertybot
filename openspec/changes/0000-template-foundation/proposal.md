@@ -51,7 +51,7 @@ tests), which proved the version-gated flow against live PyPI.
   else is looked up in the lake on demand.
 - **Claude PR review**: `claude-review.yml` runs the Anthropic `code-review` plugin for
   inline bug comments and a second conformance pass that follows `/review-pr`.
-- **Package skeleton**: `src/project_template/{core,cli}`, architecture tests, packaging
+- **Package skeleton**: `src/propertybot/{core,cli}`, architecture tests, packaging
   tests, Dockerfile (uv build stage, non-root runtime), `compose.yaml`, `Makefile`,
   pre-commit (ruff, mypy, actionlint, hadolint, gitleaks, no-commit-to-main).
 - **Repo hygiene**: CONTRIBUTING, SECURITY, CHANGELOG (Keep a Changelog), PR and issue

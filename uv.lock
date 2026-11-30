@@ -1760,7 +1760,7 @@ wheels = [
 ]
 
 [[package]]
-name = "project-template"
+name = "propertybot"
 source = { editable = "." }
 dependencies = [
     { name = "pydantic" },

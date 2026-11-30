@@ -10,7 +10,7 @@ glue code, and a bad argument comes back as a tool error instead of a crash.
 ## Run it
 
 ```bash
-uvx --from "project-template[mcp] @ git+https://github.com/espin086/project-template" project-template mcp
+uvx --from "propertybot[mcp] @ git+https://github.com/espin086/propertybot" propertybot mcp
 ```
 
 The server speaks JSON-RPC on stdout, so nothing else is written there. Logs go to stderr.
@@ -19,7 +19,7 @@ Without the extra the command exits 3 and prints the install lines for uv and pi
 ## Claude Code
 
 ```bash
-claude mcp add project-template -- uvx --from "project-template[mcp] @ git+https://github.com/espin086/project-template" project-template mcp
+claude mcp add propertybot -- uvx --from "propertybot[mcp] @ git+https://github.com/espin086/propertybot" propertybot mcp
 ```
 
 Or in `.mcp.json`:
@@ -27,9 +27,9 @@ Or in `.mcp.json`:
 ```json
 {
   "mcpServers": {
-    "project-template": {
+    "propertybot": {
       "command": "uvx",
-      "args": ["--from", "project-template[mcp] @ git+https://github.com/espin086/project-template", "project-template", "mcp"]
+      "args": ["--from", "propertybot[mcp] @ git+https://github.com/espin086/propertybot", "propertybot", "mcp"]
     }
   }
 }
@@ -40,9 +40,9 @@ Or in `.mcp.json`:
 In `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.project-template]
+[mcp_servers.propertybot]
 command = "uvx"
-args = ["--from", "project-template[mcp] @ git+https://github.com/espin086/project-template", "project-template", "mcp"]
+args = ["--from", "propertybot[mcp] @ git+https://github.com/espin086/propertybot", "propertybot", "mcp"]
 ```
 
 ## Check it

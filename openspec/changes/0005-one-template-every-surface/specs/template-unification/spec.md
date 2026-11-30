@@ -26,12 +26,12 @@ closing reference to an issue is refused locally and in CI.
 ### Requirement: One source for downstream repositories
 
 Every repository that syncs from a template SHALL name
-`espin086/project-template` as its source.
+`espin086/propertybot` as its source.
 
 #### Scenario: Downstream configuration
 - **WHEN** `.github/workflows/template-sync.yml` is read in `refinery`, `econometrics` and
   a third downstream repository
-- **THEN** `source_repo_path` SHALL be `espin086/project-template`
+- **THEN** `source_repo_path` SHALL be `espin086/propertybot`
 
 #### Scenario: A sync run works
 - **WHEN** the sync workflow is run by hand once in each of those repositories

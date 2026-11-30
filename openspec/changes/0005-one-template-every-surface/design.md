@@ -169,5 +169,5 @@ the Claude review workflow skips and a release cannot publish. Task A6 renames w
 repository says about itself and lists the secrets to re-add. Names inside merged change
 folders (0000 to 0004) are history and stay as written.
 
-`claude-project-template` and `template-ds-monorepo` were archived on 2026-11-28 with a
+`claude-propertybot` and `template-ds-monorepo` were archived on 2026-11-28 with a
 description that points here. Neither had downstream repos, open issues or pull requests.

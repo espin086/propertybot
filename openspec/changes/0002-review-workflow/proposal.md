@@ -21,7 +21,7 @@ new commercial service promise, or claim that Claude hooks execute inside Codex.
 
 ## Follow-up gate implementation plan
 
-Tracking issue: https://github.com/AI-Solutions-Lab-LLC/project-template/issues/3.
+Tracking issue: https://github.com/AI-Solutions-Lab-LLC/propertybot/issues/3.
 After this plan merges, implement the gate for that issue in a small PR.
 Use trusted base policy and read-only GitHub API data. Validate issue identity, merged planning PR
 into default branch, and merge ancestry; disallow application code in planning PRs, and require
@@ -32,7 +32,7 @@ The gate can prevent merges, not observe when a person first typed code locally.
 ## Sources
 
 - Context lake draft ADRs 0017 (home page), 0018 (issue-first), 0019 (shared harness), in context PR #1.
-- https://github.com/AI-Solutions-Lab-LLC/project-template/pull/1#pullrequestreview-5191568846
+- https://github.com/AI-Solutions-Lab-LLC/propertybot/pull/1#pullrequestreview-5191568846
 - Existing foundation change 0000; current path-only checker in `.github/scripts/check_pr_gates.py`.
 
 ## Context link update

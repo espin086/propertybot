@@ -29,8 +29,8 @@ def repo(tmp_path: Path) -> Path:
     git(r, "config", "user.name", "t")
     (r / ".github" / "scripts").mkdir(parents=True)
     shutil.copy(SCRIPT, r / ".github" / "scripts" / "check_pr_gates.py")
-    (r / "src" / "project_template").mkdir(parents=True)
-    (r / "src" / "project_template" / "__about__.py").write_text('__version__ = "0.1.0"\n')
+    (r / "src" / "propertybot").mkdir(parents=True)
+    (r / "src" / "propertybot" / "__about__.py").write_text('__version__ = "0.1.0"\n')
     (r / "CHANGELOG.md").write_text("# Changelog\n\n## [Unreleased]\n\n## [0.1.0] - 2026-01-01\n")
     (r / "openspec" / "changes").mkdir(parents=True)
     git(r, "add", "-A")
@@ -76,7 +76,7 @@ def commit(repo: Path, msg: str = "c") -> str:
 
 def test_src_change_without_spec_or_changelog_fails(repo: Path) -> None:
     base = git(repo, "rev-parse", "HEAD")
-    (repo / "src" / "project_template" / "x.py").write_text("x = 1\n")
+    (repo / "src" / "propertybot" / "x.py").write_text("x = 1\n")
     head = commit(repo)
     code, out = run(repo, base, head)
     assert code == 1
@@ -86,7 +86,7 @@ def test_src_change_without_spec_or_changelog_fails(repo: Path) -> None:
 
 def test_labels_bypass(repo: Path) -> None:
     base = git(repo, "rev-parse", "HEAD")
-    (repo / "src" / "project_template" / "x.py").write_text("x = 1\n")
+    (repo / "src" / "propertybot" / "x.py").write_text("x = 1\n")
     head = commit(repo)
     code, out = run(repo, base, head, labels="skip-openspec,skip-changelog")
     assert code == 0, out
@@ -94,7 +94,7 @@ def test_labels_bypass(repo: Path) -> None:
 
 def test_spec_and_changelog_pass(repo: Path) -> None:
     base = git(repo, "rev-parse", "HEAD")
-    (repo / "src" / "project_template" / "x.py").write_text("x = 1\n")
+    (repo / "src" / "propertybot" / "x.py").write_text("x = 1\n")
     (repo / "openspec" / "changes" / "0001-x").mkdir()
     (repo / "openspec" / "changes" / "0001-x" / "proposal.md").write_text("# x\n")
     (repo / "CHANGELOG.md").write_text(
@@ -107,7 +107,7 @@ def test_spec_and_changelog_pass(repo: Path) -> None:
 
 def test_version_bump_needs_section(repo: Path) -> None:
     base = git(repo, "rev-parse", "HEAD")
-    (repo / "src" / "project_template" / "__about__.py").write_text('__version__ = "0.2.0"\n')
+    (repo / "src" / "propertybot" / "__about__.py").write_text('__version__ = "0.2.0"\n')
     head = commit(repo)
     code, out = run(
         repo, base, head, title="release: v0.2.0", labels="skip-openspec,skip-changelog"
@@ -128,7 +128,7 @@ def test_bad_title_fails(repo: Path) -> None:
 def test_bot_skips_openspec_changelog_and_title_gates(repo: Path) -> None:
     base = git(repo, "rev-parse", "HEAD")
     (repo / "pyproject.toml").write_text("[project]\nname = 'x'\n")
-    (repo / "src" / "project_template" / "x.py").write_text("x = 1\n")
+    (repo / "src" / "propertybot" / "x.py").write_text("x = 1\n")
     head = commit(repo)
     code, out = run(repo, base, head, title="deps: bump x", author="dependabot[bot]")
     assert code == 0, out
@@ -136,7 +136,7 @@ def test_bot_skips_openspec_changelog_and_title_gates(repo: Path) -> None:
 
 def test_bot_still_needs_a_version_section(repo: Path) -> None:
     base = git(repo, "rev-parse", "HEAD")
-    (repo / "src" / "project_template" / "__about__.py").write_text('__version__ = "0.2.0"\n')
+    (repo / "src" / "propertybot" / "__about__.py").write_text('__version__ = "0.2.0"\n')
     head = commit(repo)
     code, out = run(repo, base, head, title="build(deps): x", author="dependabot[bot]")
     assert code == 1
@@ -145,7 +145,7 @@ def test_bot_still_needs_a_version_section(repo: Path) -> None:
 
 def test_human_named_like_a_bot_prefix_is_not_exempt(repo: Path) -> None:
     base = git(repo, "rev-parse", "HEAD")
-    (repo / "src" / "project_template" / "x.py").write_text("x = 1\n")
+    (repo / "src" / "propertybot" / "x.py").write_text("x = 1\n")
     head = commit(repo)
     code, out = run(repo, base, head, title="deps: bump x", author="botanist")
     assert code == 1

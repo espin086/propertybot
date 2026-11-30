@@ -3,7 +3,7 @@ change: 0003-settings-and-doctor
 milestone: template v0.2.0
 depends_on: [0000-template-foundation, 0002-review-workflow]
 status: proposed
-issue: https://github.com/AI-Solutions-Lab-LLC/project-template/issues/10
+issue: https://github.com/AI-Solutions-Lab-LLC/propertybot/issues/10
 ---
 
 # 0003 — Settings registry, doctor and secrets checks

@@ -6,7 +6,7 @@ from collections.abc import Iterator
 
 import pytest
 
-from project_template import telemetry
+from propertybot import telemetry
 
 
 @pytest.fixture

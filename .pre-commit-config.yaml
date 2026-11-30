@@ -86,7 +86,7 @@ repos:
         entry: uv run mypy
         language: system
         pass_filenames: false
-        files: ^(src/project_template/|pyproject\.toml$)
+        files: ^(src/propertybot/|pyproject\.toml$)
         stages: [pre-push]
       - id: openspec-validate
         name: openspec validate (changed change folders)

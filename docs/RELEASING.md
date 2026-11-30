@@ -4,7 +4,7 @@ Releases are version-gated pushes to `main`. There is no release branch and no m
 
 ## Every release
 
-1. Bump `__version__` in `src/project_template/__about__.py` (SemVer: `1.2.3`, `1.2.3rc1`,
+1. Bump `__version__` in `src/propertybot/__about__.py` (SemVer: `1.2.3`, `1.2.3rc1`,
    `1.2.3.dev0`).
 2. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [1.2.3] - YYYY-MM-DD`, add a fresh empty
    `[Unreleased]` above it, update the link refs at the bottom.
@@ -58,7 +58,7 @@ pull request on your tap. It never pushes to the tap's default branch.
 has run once on `main`, add this line to the badge row of `README.md`, after the license badge:
 
 ```markdown
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/espin086/project-template/badge)](https://scorecard.dev/viewer/?uri=github.com/espin086/project-template)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/espin086/propertybot/badge)](https://scorecard.dev/viewer/?uri=github.com/espin086/propertybot)
 ```
 
 A badge before the first published result shows an error, so it is not in the README yet.

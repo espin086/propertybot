@@ -21,7 +21,7 @@ build:
 	uv build && uv run twine check --strict dist/*
 
 docker:
-	docker build -t espin086/project-template:local . && docker run --rm espin086/project-template:local --version
+	docker build -t espin086/propertybot:local . && docker run --rm espin086/propertybot:local --version
 
 audit:
 	uv export --locked --no-dev --all-extras --no-emit-project --no-hashes -o requirements-audit.txt && uv run pip-audit --strict --disable-pip --no-deps -r requirements-audit.txt

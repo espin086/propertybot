@@ -126,18 +126,17 @@ jobs:
         with:
           python-version: "3.12"
           enable-cache: true
-      - name: Stage 1, create (a renamed local clone)
+      - name: Stage 1, install (a fresh local clone)
         run: |
-          git clone --local "$GITHUB_WORKSPACE" "$RUNNER_TEMP/my-project"
-          cd "$RUNNER_TEMP/my-project"
-          python scripts/rename.py my-project
+          git clone --local "$GITHUB_WORKSPACE" "$RUNNER_TEMP/propertybot"
+          cd "$RUNNER_TEMP/propertybot"
           uv sync --locked --all-extras
-          test "$(uv run my-project --version)" = "$(uv run python -c 'import my_project; print(my_project.__version__)')"
+          test "$(uv run propertybot --version)" = "$(uv run python -c 'import propertybot; print(propertybot.__version__)')"
       - name: Stage 2, run locally
-        working-directory: ${{ runner.temp }}/my-project
+        working-directory: ${{ runner.temp }}/propertybot
         run: |
-          test "$(uv run my-project hello JJ)" = "Hello, JJ."
-          uv run my-project serve --port 8000 &
+          test "$(uv run propertybot analyze examples/listing.json | uv run python -c 'import json, sys; print(json.load(sys.stdin)["rehab"]["total_cost"])')" = "16740.0"
+          uv run propertybot serve --port 8000 &
           for _ in $(seq 1 20); do curl -sf http://127.0.0.1:8000/healthz && break; sleep 1; done
           test "$(curl -s http://127.0.0.1:8000/healthz)" = '{"status":"ok"}'
 
@@ -170,8 +169,8 @@ jobs:
           python -m venv /tmp/smoke
           /tmp/smoke/bin/pip install --upgrade pip
           /tmp/smoke/bin/pip install dist/*.whl
-          /tmp/smoke/bin/project-template --version
-          /tmp/smoke/bin/python -c "import project_template; print(project_template.__version__)"
+          /tmp/smoke/bin/propertybot --version
+          /tmp/smoke/bin/python -c "import propertybot; print(propertybot.__version__)"
       - name: Confirm the sdist builds a wheel
         run: uv build --wheel --out-dir /tmp/sdist-out dist/*.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -206,7 +205,7 @@ jobs:
           export HOME
           export UV_TOOL_DIR="$HOME/tools" UV_TOOL_BIN_DIR="$HOME/bin"
           uv tool install --force dist/*.whl
-          "$HOME/bin/project-template" --version
+          "$HOME/bin/propertybot" --version
 
   docker:
     name: Build and smoke-test image
@@ -219,18 +218,18 @@ jobs:
         with:
           context: .
           load: true
-          tags: ci/project-template:${{ github.sha }}
+          tags: ci/propertybot:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
           # Rebuild the runtime stage every time so its `apt-get upgrade` picks up new
           # Debian security patches; a cached layer froze openssl at a CVE'd version.
           no-cache-filters: runtime
       - name: Smoke test
-        run: docker run --rm "ci/project-template:${{ github.sha }}" --version
+        run: docker run --rm "ci/propertybot:${{ github.sha }}" --version
       - name: Scan image for known vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: ci/project-template:${{ github.sha }}
+          image-ref: ci/propertybot:${{ github.sha }}
           format: table
           exit-code: "1"
           ignore-unfixed: true

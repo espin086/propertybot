@@ -32,8 +32,8 @@ RUN groupadd --system --gid 10001 app \
 COPY --from=build /opt/venv /opt/venv
 USER 10001:10001
 WORKDIR /home/app
-ENTRYPOINT ["project-template"]
+ENTRYPOINT ["propertybot"]
 CMD ["--help"]
 
-LABEL org.opencontainers.image.source="https://github.com/espin086/project-template" \
+LABEL org.opencontainers.image.source="https://github.com/espin086/propertybot" \
       org.opencontainers.image.licenses="MIT"

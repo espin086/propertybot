@@ -74,7 +74,7 @@ git -C "$source_repo" add .gitmodules
 git -C "$source_repo" update-index --add --cacheinfo "160000,$first,context-lake"
 git -C "$source_repo" commit -q -m Template
 third=$(git -C "$source_repo" rev-parse HEAD)
-run_snapshot project-template
+run_snapshot propertybot
 git -C "$target_repo" fetch -q origin
 ref="origin/sync/mirror-$third"
 test "$(git -C "$target_repo" rev-parse "$ref:context-lake")" = "$first"

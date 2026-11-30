@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from project_template import __version__
+from propertybot import __version__
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,8 +32,8 @@ def test_version_regex_matches_release_script() -> None:
 
 def test_pyproject_points_at_about() -> None:
     data = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())
-    assert data["tool"]["hatch"]["version"]["path"] == "src/project_template/__about__.py"
-    assert data["project"]["name"] == "project-template"
+    assert data["tool"]["hatch"]["version"]["path"] == "src/propertybot/__about__.py"
+    assert data["project"]["name"] == "propertybot"
 
 
 def test_changelog_mentions_current_version() -> None:
@@ -123,8 +123,8 @@ def test_extras_are_api_mcp_tui_all(wheel_metadata: str) -> None:
 
 def test_console_script_is_declared() -> None:
     data = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())
-    assert data["project"]["scripts"] == {"project-template": "project_template.cli.main:app"}
+    assert data["project"]["scripts"] == {"propertybot": "propertybot.cli.main:app"}
     ci = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text()
     assert "install-smoke:" in ci
     assert "uv tool install" in ci
-    assert "project-template" in ci.split("install-smoke:", 1)[1].split("docker:", 1)[0]
+    assert "propertybot" in ci.split("install-smoke:", 1)[1].split("docker:", 1)[0]

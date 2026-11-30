@@ -13,7 +13,7 @@ jobs:
       vars.MIRROR_ENABLED == 'true' && github.event.repository.private == true &&
       github.repository_owner == 'espin086' &&
       github.ref_name == github.event.repository.default_branch &&
-      (github.event.repository.name == 'context-lake' || github.event.repository.name == 'project-template')
+      (github.event.repository.name == 'context-lake' || github.event.repository.name == 'propertybot')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -30,7 +30,7 @@ jobs:
           owner: espin086
           repositories: |
             context-lake
-            project-template
+            propertybot
       - name: Verify target privacy and exact lake availability
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           test "$(gh api "repos/espin086/$REPO" --jq .private)" = true
           test "$(gh api repos/espin086/context-lake --jq .private)" = true
-          if [ "$REPO" = project-template ]; then
+          if [ "$REPO" = propertybot ]; then
             pin=$(git -C source rev-parse HEAD:context-lake)
             test "$(gh api "repos/espin086/context-lake/git/ref/tags/upstream/$pin" --jq .object.sha)" = "$pin"
           fi

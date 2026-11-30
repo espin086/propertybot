@@ -3,7 +3,7 @@ change: 0006-production-ready-project
 milestone: template v0.3.0
 depends_on: [0003-settings-and-doctor, 0004-cloud-deployment, 0005-one-template-every-surface]
 status: proposed
-issue: https://github.com/espin086/project-template/issues/37
+issue: https://github.com/espin086/propertybot/issues/37
 ---
 
 # 0006: A project that can be deployed, observed and trusted

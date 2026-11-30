@@ -2,7 +2,7 @@
 
 ## Wave A — package and gates
 
-- [x] **A1. Package skeleton** — `src/project_template/{__about__,core/greeting,cli/main}`;
+- [x] **A1. Package skeleton** — `src/propertybot/{__about__,core/greeting,cli/main}`;
       test: `tests/test_cli.py`, `tests/test_core.py`.
 - [x] **A2. Architecture tests** — `tests/architecture/test_layering.py`.
 - [x] **A3. Packaging invariants** — `tests/test_packaging.py` (SemVer regex parity with
