@@ -17,8 +17,8 @@ and a user who learned one already knows the next.
 ## Run it
 
 ```bash
-uv run project-template tui            # dark theme
-uv run project-template tui --light    # light theme
+uv run propertybot tui            # dark theme
+uv run propertybot tui --light    # light theme
 ```
 
 Without the extra the command exits 3 and prints the install lines for uv and pip.
@@ -36,9 +36,9 @@ Without the extra the command exits 3 and prints the install lines for uv and pi
 
 | File | Holds | Rule |
 |---|---|---|
-| `src/project_template/tui/theme.py` | The two themes: every color, once | The only file with a hex color |
-| `src/project_template/tui/app.tcss` | Layout, spacing, borders | Uses `$variables` only |
-| `src/project_template/tui/app.py` | Widgets, key bindings, event handlers | Calls the package root; no logic |
+| `src/propertybot/tui/theme.py` | The two themes: every color, once | The only file with a hex color |
+| `src/propertybot/tui/app.tcss` | Layout, spacing, borders | Uses `$variables` only |
+| `src/propertybot/tui/app.py` | Widgets, key bindings, event handlers | Calls the package root; no logic |
 | `tests/tui/` | Headless tests | No terminal, no network, no test plugin |
 
 ## Standard colors
@@ -126,7 +126,7 @@ listed in `ADAPTER_EXEMPTIONS` with a reason.
 ## Develop
 
 ```bash
-uv run textual run --dev src/project_template/tui/app.py:TuiApp   # live CSS reload
+uv run textual run --dev src/propertybot/tui/app.py:TuiApp   # live CSS reload
 uv run textual console                                            # print() and logs
 ```
 

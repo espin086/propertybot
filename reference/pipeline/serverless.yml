@@ -1,0 +1,192 @@
+service: basic-serverless-lambda-python
+
+provider:
+  name: aws
+  runtime: python3.8
+  stage: dev
+  region: us-east-1
+  iam:
+    role: arn:aws:iam::000000000000:role/lambda-full-permisions
+
+plugins:
+  - serverless-python-requirements
+
+package:
+  individually: true
+
+functions:
+  startStopModel:
+    name: start_stop_models
+    handler: start_stop_models.lambda_handler
+    description: Starts or stops a specific Rekognition model (general, kitchen, bathroom, etc) ingestion job needs to use. Will only delete message once started.
+    timeout: 10 # seconds
+    memorySize: 128 # mb
+    events:
+      - sqs: arn:aws:sqs:us-east-1:000000000000:rekognition-models
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  stopAllModels:
+    name: stop_models
+    handler: stop_models.lambda_handler
+    description: Starts all Rekognition models before ingestion jobs.
+    timeout: 10 # seconds
+    memorySize: 128 # mb
+    events:
+      - sns: arn:aws:sns:us-east-1:000000000000:remodel-queues-empty
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  # DATA INGESTION FUNCTIONS
+  getPropertiesForArea:
+    name: get_properties_for_area
+    handler: get_properties_for_area.lambda_handler
+    description: Get and enqueue all properties for a specific area.
+    timeout: 180 # seconds
+    memorySize: 128 # mb
+    # events:
+    #   - schedule: cron(0 12 * * * *)
+
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  getPropertyDetails:
+    name: get_property_details
+    handler: get_property_details.lambda_handler
+    description: Get details and enrich a specific property.
+    timeout: 90 # seconds
+    memorySize: 128 # mb
+    reservedConcurrency: 1 # optional, reserved concurrency limit for this function. By default, AWS uses account concurrency limit
+    events:
+      - sqs: arn:aws:sqs:us-east-1:000000000000:new-listings
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  # IMAGE LABEL LAMBDAS
+
+  kitchenLabeler:
+    name: kitchen_labeler
+    handler: label_room.lambda_handler
+    description: Determines custom labels on kitchens.
+    timeout: 90 # seconds
+    memorySize: 128 # mb
+    reservedConcurrency: 1 # optional, reserved concurrency limit for this function. By default, AWS uses account concurrency limit
+    events:
+      - sqs: arn:aws:sqs:us-east-1:000000000000:kitchen-labeler-queue
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  exteriorLabeler:
+    name: exterior_labeler
+    handler: label_room.lambda_handler
+    description: Determines custom labels on exteriors.
+    timeout: 90 # seconds
+    memorySize: 128 # mb
+    reservedConcurrency: 1 # optional, reserved concurrency limit for this function. By default, AWS uses account concurrency limit
+    events:
+      - sqs: arn:aws:sqs:us-east-1:000000000000:exterior-labeler-queue
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  bathroomLabeler:
+    name: bathroom_labeler
+    handler: label_room.lambda_handler
+    description: Determines custom labels on bathrooms.
+    timeout: 90 # seconds
+    memorySize: 128 # mb
+    reservedConcurrency: 1 # optional, reserved concurrency limit for this function. By default, AWS uses account concurrency limit
+    events:
+      - sqs: arn:aws:sqs:us-east-1:000000000000:bathroom-labeler-queue
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  generalLabeler:
+    name: general_labeler
+    handler: label_room.lambda_handler
+    description: Determines custom labels on general/generic rooms.
+    timeout: 90 # seconds
+    memorySize: 128 # mb
+    reservedConcurrency: 1 # optional, reserved concurrency limit for this function. By default, AWS uses account concurrency limit
+    events:
+      - sqs: arn:aws:sqs:us-east-1:000000000000:general-room-queue
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  aggregateLabels:
+    name: label_aggregates
+    handler: aggregate_labels.lambda_handler
+    description: Aggregates all labels for a given property.
+    timeout: 90 # seconds
+    memorySize: 128 # mb
+    reservedConcurrency: 1 # optional, reserved concurrency limit for this function. By default, AWS uses account concurrency limit
+    events:
+      - sqs: arn:aws:sqs:us-east-1:000000000000:labeling-aggreagtion-queue
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  # SOLD LAMBDAS
+  getSoldPropertiesForArea:
+    name: get_sold_properties_for_area
+    handler: get_sold_properties_for_area.lambda_handler
+    description: Get all the sold properties for a specific area.
+    timeout: 90 # seconds
+    memorySize: 128 # mb
+    events:
+      - schedule: cron(0 0/1 * * ? *)
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"
+
+  markSold:
+    name: mark_sold
+    handler: mark_sold.lambda_handler
+    description: Marks the property sold in RDS.
+    timeout: 10 # seconds
+    memorySize: 128 # mb
+    events:
+      - sqs: arn:aws:sqs:us-east-1:000000000000:sold-properties
+    package:
+      patterns:
+        - "!node_modules/**"
+        - "!yarn.lock"
+        - "!package-lock.json"
+        - "!package.json"

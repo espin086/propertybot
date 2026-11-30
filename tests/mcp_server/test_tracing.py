@@ -5,7 +5,7 @@ from __future__ import annotations
 import anyio
 from mcp import Client
 
-from project_template.mcp_server.server import build_server
+from propertybot.mcp_server.server import build_server
 
 
 def _call(name: str) -> bool:

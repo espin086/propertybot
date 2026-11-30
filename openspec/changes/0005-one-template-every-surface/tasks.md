@@ -24,7 +24,7 @@ Tasks marked **(maintainer)** need access or a decision an agent does not have.
       key, bot exemptions, docs). One commit per behavior ported.
       Test: the existing suite plus each ported behavior's test from the personal copy.
 - [ ] **A4. Repoint downstream syncs (maintainer for the capstone repo).** Set
-      `source_repo_path: espin086/project-template` in `refinery` and
+      `source_repo_path: espin086/propertybot` in `refinery` and
       `econometrics`, add the read token secret the private source needs, run each sync once.
       Each is its own pull request in that repository, closing its own issue.
       Check: one successful `template-sync` run per repository, linked in #30.

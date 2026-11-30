@@ -83,13 +83,13 @@ def test_runbook_commands_exist() -> None:
     makefile = (root / "Makefile").read_text()
     targets = set(re.findall(r"^([a-z][\w-]*):", makefile, re.M))
     compose = (root / "compose.yaml").read_text()
-    cli = (root / "src" / "project_template" / "cli" / "main.py").read_text()
+    cli = (root / "src" / "propertybot" / "cli" / "main.py").read_text()
     for name in [*RUNBOOK_NAMES, "TEMPLATE"]:
         for cmd in _code_commands((RUNBOOKS / f"{name}.md").read_text()):
             words = cmd.split()
             if words[0] == "make":
                 assert words[1] in targets, (name, cmd)
-            elif words[0] == "project-template":
+            elif words[0] == "propertybot":
                 assert words[1] == "--version" or f"def {words[1]}(" in cli, (name, cmd)
             elif words[:3] == ["uv", "run", "python"]:
                 assert (root / words[3]).exists(), (name, cmd)

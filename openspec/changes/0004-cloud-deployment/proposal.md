@@ -3,7 +3,7 @@ change: 0004-cloud-deployment
 milestone: template v0.2.0
 depends_on: [0003-settings-and-doctor]
 status: proposed
-issue: https://github.com/AI-Solutions-Lab-LLC/project-template/issues/10
+issue: https://github.com/AI-Solutions-Lab-LLC/propertybot/issues/10
 ---
 
 # 0004 — Project-agnostic cloud deployment (Google Cloud and AWS), securely

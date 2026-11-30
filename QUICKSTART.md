@@ -12,7 +12,7 @@ Make your copy with the "Use this template" button on GitHub, or clone it, then 
 You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/espin086/project-template my-project
+git clone https://github.com/espin086/propertybot my-project
 cd my-project
 python scripts/rename.py my-project
 uv sync --locked --all-extras
@@ -83,4 +83,4 @@ Expected output of `curl`:
 ```
 
 Then open <http://127.0.0.1:3000>, go to Explore, choose the Tempo data source and find the span
-`http.GET /healthz` for service `project-template`.
+`http.GET /healthz` for service `propertybot`.

@@ -9,7 +9,16 @@ PyPI publishes that version (see `docs/RELEASING.md`).
 
 ### Added
 
-- Terminal UI: `project-template tui` opens a Textual app over the public API, installed with the new `tui`
+- `analyze_property`: rehab cost from a home's size and condition, and returns for cash
+  purchase, leverage, BRRRR and fix and flip. Ported from the 2022 PropertyBot calculators
+  and tested against their documented examples. Available as `propertybot analyze FILE`,
+  `POST /analyze`, an MCP tool and a card in the terminal UI.
+- `score_photo_labels`: per-room feature scores from listing photo labels. Available as
+  `propertybot photo-labels FILE`, `POST /photo-labels`, an MCP tool and the terminal UI.
+- `reference/`: the original 2022 pipeline, calculators, models and diagrams, with keys,
+  account numbers, live endpoints and notebook outputs removed.
+- `examples/` with a made-up listing and photo label file, and `docs/CALCULATORS.md`.
+- Terminal UI: `propertybot tui` opens a Textual app over the public API, installed with the new `tui`
   extra (`all` includes it). `--light` starts in the light theme; Ctrl+T switches. Without the extra the
   command exits 3 with the install line.
 - Standard colors for terminal screens: `house-dark` and `house-light` in `tui/theme.py`, every text color
@@ -37,13 +46,13 @@ PyPI publishes that version (see `docs/RELEASING.md`).
 - Telemetry guard rails: `core/` may not import `opentelemetry` or the telemetry module, only
   `telemetry.py` imports `opentelemetry`, and every exported span passes the attribute allowlist (query
   strings, headers and bodies never leave the process).
-- Metrics per surface (`project_template.requests` counter and `project_template.duration` histogram,
+- Metrics per surface (`propertybot.requests` counter and `propertybot.duration` histogram,
   labeled `surface` and `outcome`) and `trace_id` / `span_id` on every log record while telemetry is on.
 - Spans on every surface when telemetry is configured: `cli.hello`, `http.<METHOD> <route>` (an incoming
   `traceparent` is continued) and `mcp.<tool>`. A failure sets the span status to ERROR and records the
   exception once; messages of input-bearing exception types are not recorded. `serve` and `mcp` are not
   wrapped in a span, since their work is traced per request and per tool call.
-- `otel` extra and `project_template.telemetry`: `setup()`, `tracer()`, `meter()`, a span-attribute
+- `otel` extra and `propertybot.telemetry`: `setup()`, `tracer()`, `meter()`, a span-attribute
   allowlist and a no-op path. Off unless `OTEL_EXPORTER_OTLP_ENDPOINT` is set; without the extra it
   warns once on stderr and carries on. Floors: `opentelemetry-api`, `-sdk`, `-exporter-otlp` 1.45,
   `opentelemetry-instrumentation-fastapi` 0.66b0. `all` now includes `otel`.
@@ -69,7 +78,7 @@ PyPI publishes that version (see `docs/RELEASING.md`).
   that covers all of them. See the entries below for each piece.
 - `AGENTS.md` and the layering rule name the three adapters (`cli/`, `rest/`, `mcp_server/`) and the
   thinness limits; the architecture test forbids `core/` from importing any of them.
-- `scripts/rename.py` also renames the formula class (`ProjectTemplate`), and a test renames a
+- `scripts/rename.py` also renames the formula class (`Propertybot`), and a test renames a
   temporary copy and runs that copy's own tests. The new names covered: extras, console script,
   image, formula class and MCP server name.
 - README lists every install path (uv tool, uvx, pip, Homebrew, Docker) and each adapter extra;
@@ -81,27 +90,27 @@ PyPI publishes that version (see `docs/RELEASING.md`).
   hash-pinned wheels from `uv export`, then the project's sdist. Pure render plus a thin
   `main`, tested against a committed known-answer formula.
 - `docs/MCP.md`: how to run the MCP server and register it with Claude Code and Codex using `uvx`.
-- `project-template mcp` runs the MCP server over stdio: stdout carries protocol messages only,
+- `propertybot mcp` runs the MCP server over stdio: stdout carries protocol messages only,
   logs go to stderr. Without the `mcp` extra it exits 3 and prints the uv and pip install lines.
-- MCP adapter (extra `mcp`, SDK `mcp>=2.0`): `project_template.mcp_server.server.build_server()` exposes
+- MCP adapter (extra `mcp`, SDK `mcp>=2.0`): `propertybot.mcp_server.server.build_server()` exposes
   one tool per public callable, named after the function with the docstring's first line as its
   description. A `ValueError` becomes a tool error carrying its message.
 - `compose.yaml` gains an `api` service that runs `serve --host 0.0.0.0` inside the container and
   publishes port 8000 on the host's loopback only (`docker compose up api`).
-- `project-template serve [--host 127.0.0.1] [--port 8000]` runs the HTTP adapter with uvicorn,
+- `propertybot serve [--host 127.0.0.1] [--port 8000]` runs the HTTP adapter with uvicorn,
   bound to loopback by default. Without the `api` extra it exits 3 and prints the uv and pip
   install lines.
-- HTTP adapter (extra `api`): `project_template.rest.app.create_app()` serves `GET /healthz`,
+- HTTP adapter (extra `api`): `propertybot.rest.app.create_app()` serves `GET /healthz`,
   `GET /version` and `POST /hello`. A `ValueError` is a 422 with its message, any other
   error a 500 with no traceback. Importing the module creates no app and opens no socket.
-- The package root is the public Python API: `from project_template import greet, __version__`.
+- The package root is the public Python API: `from propertybot import greet, __version__`.
   `__all__` is pinned by a snapshot test, importing loads no adapter, and a typed consumer
   script passes `mypy --strict`.
 - The image installs from the lock: a multi-stage Dockerfile runs `uv sync --locked --no-dev
   --no-editable --all-extras` into a virtualenv and copies it into a non-root runtime stage. No
   `pip install` remains in the image build.
 - CI `install-smoke` job builds the wheel, installs it with `uv tool install` in a clean home and
-  runs `project-template --version`.
+  runs `propertybot --version`.
 - `uv.lock` is committed. `make install` runs `uv sync --locked --all-extras`, `make build` runs
   `uv build`, `make audit` audits the exported lock, and CI checks `uv lock --check`, installs
   from the lock and builds with uv. The release build uses uv too.
@@ -118,7 +127,7 @@ PyPI publishes that version (see `docs/RELEASING.md`).
 - Remove the `context-lake` submodule. The folder stays, tracked only as an empty
   `context-lake/.gitkeep`, so a clone needs no credentials. See `docs/MIGRATING.md` for the steps a downstream project runs.
 - The template names its real owner: repository URLs, the Docker image namespace
-  (`espin086/project-template`), docs and site no longer name the former organization, and
+  (`espin086/propertybot`), docs and site no longer name the former organization, and
   the package authors carry no email address.
 - Every pull request closes a GitHub issue: PR gate 5 checks `closingIssuesReferences`
   (Dependabot exempt, no label bypass), and a `pr-issue-link` hook stops Claude Code and Codex
@@ -142,7 +151,7 @@ PyPI publishes that version (see `docs/RELEASING.md`).
 
 ### Fixed
 
-- Install commands use the GitHub source; the PyPI name `project-template` belongs to another project.
+- Install commands use the GitHub source; the PyPI name `propertybot` belongs to another project.
 
 ## [0.1.0] - 2026-09-12
 
@@ -154,6 +163,6 @@ PyPI publishes that version (see `docs/RELEASING.md`).
   SemVer, Conventional Commits), Claude PR review, `.claude/` harness reading the
   `context-lake` submodule, OpenSpec change `0000-template-foundation`.
 
-[Unreleased]: https://github.com/espin086/project-template/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/espin086/project-template/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/espin086/project-template/releases/tag/v0.1.0
+[Unreleased]: https://github.com/espin086/propertybot/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/espin086/propertybot/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/espin086/propertybot/releases/tag/v0.1.0

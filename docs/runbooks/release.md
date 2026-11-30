@@ -23,7 +23,7 @@ git log --oneline -5
 
 ## Fix
 
-1. Bump `__version__` in `src/project_template/__about__.py`.
+1. Bump `__version__` in `src/propertybot/__about__.py`.
 2. Rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` in `CHANGELOG.md` and add a fresh empty `[Unreleased]`.
 3. Run `uv run python .github/scripts/changelog_section.py X.Y.Z` and confirm it prints the notes.
 4. Open a pull request titled `release: vX.Y.Z` and merge it. `release.yml` does the rest.

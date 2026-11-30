@@ -23,10 +23,10 @@ def test_first_screen_order() -> None:
     first_heading = README.index("\n## ")
     screen = README[:first_heading]
     banner = screen.index("docs/assets/banner.svg")
-    sentence = screen.index("A Python template that gives a new project")
+    sentence = screen.index("PropertyBot estimates what a listed home costs to repair")
     ci_badge = screen.index("workflows/ci.yml/badge.svg")
     last_status = screen.index("img.shields.io/github/license")
-    install = screen.index("python scripts/rename.py")
+    install = screen.index("uv sync --locked --all-extras")
     built_with = screen.index("**Built with**")
     assert banner < sentence < ci_badge < last_status < install < built_with
     assert (ROOT / "docs" / "assets" / "banner.svg").exists()
@@ -100,7 +100,4 @@ def test_scorecard_badge_only_with_workflow() -> None:
     # The README carries no badge before a result is published, so none without the workflow.
     assert "securityscorecards" not in README or workflow.exists()
     releasing = (ROOT / "docs" / "RELEASING.md").read_text()
-    assert (
-        "api.securityscorecards.dev/projects/github.com/espin086/project-template/badge"
-        in releasing
-    )
+    assert "api.securityscorecards.dev/projects/github.com/espin086/propertybot/badge" in releasing

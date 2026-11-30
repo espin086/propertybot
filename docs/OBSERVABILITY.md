@@ -15,14 +15,14 @@ and an OpenTelemetry collector). The other two run the app on your machine.
 
 ```bash
 docker compose --profile observability up -d lgtm
-OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 uv run project-template serve --port 8000
+OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 uv run propertybot serve --port 8000
 curl -s http://127.0.0.1:8000/healthz
 ```
 
 Then open <http://127.0.0.1:3000> (Grafana; the stack's default login is `admin` / `admin`, and the
 port is bound to loopback only). In Explore, pick the Tempo data source, search for service
-`project-template`, and open the span `http.GET /healthz`. Metrics are in the Prometheus data
-source as `project_template_requests_total` and `project_template_duration_seconds`.
+`propertybot`, and open the span `http.GET /healthz`. Metrics are in the Prometheus data
+source as `propertybot_requests_total` and `propertybot_duration_seconds`.
 
 Stop the stack with `docker compose --profile observability down`.
 
@@ -35,7 +35,7 @@ Stop the stack with `docker compose --profile observability down`.
 | MCP | `mcp.<tool>` | tool arguments are not recorded |
 | Terminal UI | `tui.<action>` | one per action; what the user typed is not recorded |
 
-- Metrics: a counter `project_template.requests` and a histogram `project_template.duration`,
+- Metrics: a counter `propertybot.requests` and a histogram `propertybot.duration`,
   labeled `surface` (`cli`, `http`, `mcp`, `tui`) and `outcome` (`ok`, `error`).
 - Logs: each record gets `trace_id` and `span_id` (empty outside a span). Add them to your log
   format to jump from a log line to its trace.
@@ -45,12 +45,12 @@ Stop the stack with `docker compose --profile observability down`.
 ## Configuration
 
 Standard OpenTelemetry variables. Install the extra first: `uv sync --extra otel` (or
-`pip install "project-template[otel] @ git+https://github.com/espin086/project-template"`).
+`pip install "propertybot[otel] @ git+https://github.com/espin086/propertybot"`).
 
 | Variable | Effect |
 |---|---|
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | where to send; unset means telemetry is off |
-| `OTEL_SERVICE_NAME` | overrides the service name `project-template` |
+| `OTEL_SERVICE_NAME` | overrides the service name `propertybot` |
 | `OTEL_RESOURCE_ATTRIBUTES` | extra resource attributes such as `deployment.environment=dev` |
 | `OTEL_TRACES_SAMPLER` | sampling, for example `parentbased_traceidratio` |
 
@@ -59,7 +59,7 @@ runs normally.
 
 ## What never leaves the process
 
-Span attributes pass an allowlist in `src/project_template/telemetry.py`. Query strings, headers,
+Span attributes pass an allowlist in `src/propertybot/telemetry.py`. Query strings, headers,
 request bodies and tool arguments are not on it. Adding an attribute means editing that set in a
 reviewed change.
 

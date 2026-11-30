@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from project_template import telemetry
+from propertybot import telemetry
 
 pytest.importorskip("opentelemetry.sdk")
 from opentelemetry.sdk.metrics.export import InMemoryMetricReader
@@ -32,7 +32,7 @@ def test_noop_without_endpoint_imports_no_sdk() -> None:
     env = {name: os.environ[name] for name in os.environ if not name.startswith("OTEL_")}
     code = (
         "import sys\n"
-        "from project_template import telemetry\n"
+        "from propertybot import telemetry\n"
         "assert telemetry.setup() is False\n"
         "with telemetry.span('x', {'surface': 'cli'}):\n"
         "    pass\n"
@@ -56,7 +56,7 @@ def test_missing_extra_warns_once_and_continues(
         pass
     err = capsys.readouterr().err
     assert err.count("telemetry:") == 1
-    assert 'pip install "project-template[otel]"' in err
+    assert 'pip install "propertybot[otel]"' in err
 
 
 def test_unlisted_attribute_is_dropped() -> None:
@@ -72,7 +72,7 @@ def test_unlisted_attribute_is_dropped() -> None:
 def test_cli_command_emits_one_span(spans: InMemorySpanExporter) -> None:
     from typer.testing import CliRunner
 
-    from project_template.cli.main import app
+    from propertybot.cli.main import app
 
     result = CliRunner().invoke(app, ["hello", "JJ"])
     assert result.exit_code == 0
@@ -115,9 +115,9 @@ def test_duration_histogram_per_surface(spans: InMemorySpanExporter) -> None:
     from mcp import Client
     from typer.testing import CliRunner
 
-    from project_template.cli.main import app
-    from project_template.mcp_server.server import build_server
-    from project_template.rest.app import create_app
+    from propertybot.cli.main import app
+    from propertybot.mcp_server.server import build_server
+    from propertybot.rest.app import create_app
 
     CliRunner().invoke(app, ["hello", "JJ"])
     TestClient(create_app()).get("/healthz")
@@ -128,8 +128,8 @@ def test_duration_histogram_per_surface(spans: InMemorySpanExporter) -> None:
 
     anyio.run(call)
     reader = spans.metric_reader  # type: ignore[attr-defined]
-    assert _points(reader, "project_template.duration") == {"cli": 1, "http": 1, "mcp": 1}
-    assert _points(reader, "project_template.requests") == {"cli": 1, "http": 1, "mcp": 1}
+    assert _points(reader, "propertybot.duration") == {"cli": 1, "http": 1, "mcp": 1}
+    assert _points(reader, "propertybot.requests") == {"cli": 1, "http": 1, "mcp": 1}
 
 
 def test_log_record_carries_active_trace_ids(
@@ -137,13 +137,13 @@ def test_log_record_carries_active_trace_ids(
 ) -> None:
     import logging
 
-    log = logging.getLogger("project_template.test")
+    log = logging.getLogger("propertybot.test")
     caplog.set_level(logging.INFO)
     with telemetry.span("cli.logging", {"surface": "cli"}) as cur:
         log.info("inside")
         ctx = cur.get_span_context()
     log.info("outside")
-    inside, outside = (r for r in caplog.records if r.name == "project_template.test")
+    inside, outside = (r for r in caplog.records if r.name == "propertybot.test")
     assert inside.trace_id == format(ctx.trace_id, "032x")  # type: ignore[attr-defined]
     assert inside.span_id == format(ctx.span_id, "016x")  # type: ignore[attr-defined]
     assert outside.trace_id == ""  # type: ignore[attr-defined]
@@ -170,9 +170,9 @@ def test_sentinel_secret_never_exported(
     from mcp import Client
     from typer.testing import CliRunner
 
-    from project_template.cli.main import app
-    from project_template.mcp_server.server import build_server
-    from project_template.rest.app import create_app
+    from propertybot.cli.main import app
+    from propertybot.mcp_server.server import build_server
+    from propertybot.rest.app import create_app
 
     monkeypatch.setenv("API_TOKEN", SENTINEL)
     CliRunner().invoke(app, ["hello", SENTINEL])
@@ -201,7 +201,7 @@ def test_version_command_within_startup_budget() -> None:
     env = {name: os.environ[name] for name in os.environ if not name.startswith("OTEL_")}
     started = time.perf_counter()
     done = subprocess.run(
-        [sys.executable, "-m", "project_template.cli.main", "--version"],
+        [sys.executable, "-m", "propertybot.cli.main", "--version"],
         env=env,
         capture_output=True,
         text=True,

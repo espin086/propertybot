@@ -1,0 +1,33 @@
+[
+  {
+    "room": "kitchen",
+    "labels": [
+      {
+        "Name": "kitchen-cabinets-old",
+        "Confidence": 80
+      },
+      {
+        "Name": "kitchen-floor-nice",
+        "Confidence": 90
+      }
+    ]
+  },
+  {
+    "room": "kitchen",
+    "labels": [
+      {
+        "Name": "kitchen-cabinets-ugly",
+        "Confidence": 60
+      }
+    ]
+  },
+  {
+    "room": "bathroom",
+    "labels": [
+      {
+        "Name": "bathroom-sink-new",
+        "Confidence": 75.5
+      }
+    ]
+  }
+]

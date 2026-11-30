@@ -7,7 +7,7 @@ import pytest
 pytest.importorskip("opentelemetry.instrumentation.fastapi")
 from fastapi.testclient import TestClient
 
-from project_template.rest.app import create_app
+from propertybot.rest.app import create_app
 
 
 def test_request_span_continues_traceparent(spans: object) -> None:
@@ -30,7 +30,7 @@ def test_failure_marks_the_request_span_error(
     def boom(_name: str) -> str:
         raise RuntimeError("down")
 
-    monkeypatch.setattr("project_template.rest.app.greet", boom)
+    monkeypatch.setattr("propertybot.rest.app.greet", boom)
     client = TestClient(create_app(), raise_server_exceptions=False)
     assert client.post("/hello", json={"name": "JJ"}).status_code == 500
     (request_span,) = spans.get_finished_spans()  # type: ignore[attr-defined]

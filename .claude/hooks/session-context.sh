@@ -17,7 +17,7 @@ else
   lake_line="Context lake: this project has no lake pages (context-lake/ is empty, which is normal). Use local docs and specs."
 fi
 cat <<MSG
-[project-template harness] branch=${branch}. Active OpenSpec changes: ${active:-none}.
+[propertybot harness] branch=${branch}. Active OpenSpec changes: ${active:-none}.
 ${lake_line}
 Procedures are skills: /lake /propose /ship /review-pr /release. Hard rules: CLAUDE.md.
 MSG

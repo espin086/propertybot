@@ -13,7 +13,7 @@ State who is affected and since when, with an absolute time and time zone.
 ## Check
 
 ```bash
-project-template --version
+propertybot --version
 gh run list --limit 5
 git log --oneline -5
 curl -s http://127.0.0.1:8000/healthz

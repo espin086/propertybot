@@ -25,7 +25,7 @@ def _session() -> tuple[list[str], str]:
     ]
     lines.append(json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}))
     proc = subprocess.run(
-        [sys.executable, "-m", "project_template.cli.main", "mcp"],
+        [sys.executable, "-m", "propertybot.cli.main", "mcp"],
         input="\n".join(lines) + "\n",
         capture_output=True,
         text=True,
@@ -40,7 +40,7 @@ def test_initialize_handshake_over_stdio() -> None:
     first = json.loads(out[0])
     assert first["jsonrpc"] == "2.0"
     assert first["id"] == 1
-    assert first["result"]["serverInfo"]["name"] == "project-template"
+    assert first["result"]["serverInfo"]["name"] == "propertybot"
 
 
 def test_stdout_carries_only_protocol_messages() -> None:

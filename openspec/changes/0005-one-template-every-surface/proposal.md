@@ -4,7 +4,7 @@ milestone: template v0.2.0
 depends_on: [0000-template-foundation, 0002-review-workflow]
 supersedes: [0001-connect-context-lake]
 status: proposed
-issue: https://github.com/espin086/project-template/issues/33
+issue: https://github.com/espin086/propertybot/issues/33
 ---
 
 # 0005: One template, every surface
@@ -29,7 +29,7 @@ docker run <image> serve --host 0.0.0.0
 `context-lake/` is a plain, empty folder in every new project. It is not a submodule, so a
 clone never fails for lack of access to a private repository.
 
-There is one template, and it lives at `espin086/project-template`. The repository moved
+There is one template, and it lives at `espin086/propertybot`. The repository moved
 there from the `AI-Solutions-Lab-LLC` organization on 2026-11-28. `espin086/template-python-cli`
 was archived the same day; the repos that still sync from it are repointed in task A4.
 

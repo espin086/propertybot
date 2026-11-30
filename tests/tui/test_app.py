@@ -9,9 +9,9 @@ import pytest
 from textual.pilot import Pilot
 from textual.widgets import Input, Static
 
-from project_template import greet, telemetry
-from project_template.tui.app import HelpScreen, TuiApp, build_app
-from project_template.tui.theme import DARK, LIGHT
+from propertybot import greet, telemetry
+from propertybot.tui.app import HelpScreen, TuiApp, build_app
+from propertybot.tui.theme import DARK, LIGHT
 
 
 def _drive(steps: Callable[[TuiApp, Pilot[None]], Awaitable[None]], *, light: bool = False) -> None:
@@ -160,3 +160,47 @@ def test_a_greeting_is_one_tui_span_without_the_name(monkeypatch: pytest.MonkeyP
     _drive(steps)
     assert seen == [("tui.greet", {"surface": "tui", "tui.action": "greet"})]
     assert telemetry.allowed(seen[0][1]) == seen[0][1]
+
+
+async def _run_file(app: TuiApp, pilot: Pilot[None], path: str, button: str) -> Static:
+    app.query_one("#file", Input).value = path
+    await pilot.click(button)
+    await pilot.pause()
+    await app.workers.wait_for_complete()
+    await pilot.pause()
+    return app.query_one("#result", Static)
+
+
+def test_analyze_button_shows_the_librarys_answer_for_a_listing_file() -> None:
+    """Scenario: The terminal UI analyzes a listing file."""
+    import json
+    from pathlib import Path
+
+    from propertybot import analyze_property
+
+    listing = Path(__file__).resolve().parents[2] / "examples" / "listing.json"
+    expected = json.dumps(analyze_property(json.loads(listing.read_text())), indent=2)
+
+    async def steps(app: TuiApp, pilot: Pilot[None]) -> None:
+        result = await _run_file(app, pilot, str(listing), "#analyze")
+        assert str(result.render()) == expected
+        assert result.has_class("-ok")
+
+    _drive(steps)
+
+
+def test_score_photos_button_and_a_missing_file() -> None:
+    """Scenario: Photo scores show in the result card; a missing file is an error state."""
+    from pathlib import Path
+
+    photos = Path(__file__).resolve().parents[2] / "examples" / "photos.json"
+
+    async def steps(app: TuiApp, pilot: Pilot[None]) -> None:
+        result = await _run_file(app, pilot, str(photos), "#photos")
+        assert '"cabinets": -140.0' in str(result.render())
+        assert result.has_class("-ok")
+        result = await _run_file(app, pilot, "/no/such/file.json", "#analyze")
+        assert result.has_class("-error")
+        assert result.border_title == "Error"
+
+    _drive(steps)

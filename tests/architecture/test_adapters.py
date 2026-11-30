@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-import project_template
+import propertybot
 
-SRC = Path(__file__).resolve().parents[2] / "src" / "project_template"
-PKG = "project_template"
+SRC = Path(__file__).resolve().parents[2] / "src" / "propertybot"
+PKG = "propertybot"
 ADAPTER_FILES = [
     SRC / "cli" / "main.py",
     SRC / "rest" / "app.py",
@@ -124,8 +124,8 @@ def _referenced_names(path: Path) -> set[str]:
 def test_every_public_callable_is_on_every_surface_or_exempt() -> None:
     callables = [
         n
-        for n in project_template.__all__
-        if callable(getattr(project_template, n)) and n not in ADAPTER_EXEMPTIONS
+        for n in propertybot.__all__
+        if callable(getattr(propertybot, n)) and n not in ADAPTER_EXEMPTIONS
     ]
     missing = [
         f"{n} is missing from {path.parent.name}"
