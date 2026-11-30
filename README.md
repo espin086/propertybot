@@ -136,14 +136,6 @@ and are listed in [docs/CALCULATORS.md](docs/CALCULATORS.md):
   feed the repair list, so a home with a new kitchen and a ruined bathroom is priced the
   same as the reverse.
 
-## Credits
-
-PropertyBot was built by a small team. From the commit history of the original
-repositories: Pietro Sette wrote most of the deployed pipeline and the API, Divyessh
-Maheshwari wrote the three calculator services, and two more contributors (GitHub
-`atmankakadiya` and `krushik08`) wrote the first web client and API. I led the product and
-wrote the data ingestion, the model training notebooks and the early calculators.
-
 ## Install
 
 The adapters are optional extras: `api` for `serve`, `mcp` for the MCP server, `tui` for the
