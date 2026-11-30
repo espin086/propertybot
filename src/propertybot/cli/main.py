@@ -72,7 +72,8 @@ def analyze(
     try:
         with telemetry.span("cli.analyze", {"surface": "cli", "cli.command": "analyze"}):
             result = analyze_property(json.loads(file.read_text()))
-        console.print_json(data=result)
+        # Plain echo: the output is JSON for other programs, so no Rich coloring.
+        typer.echo(json.dumps(result, indent=2))
     except (ValueError, OSError) as exc:
         console.print(f"[red]error:[/red] {exc}")
         raise typer.Exit(code=2) from exc
@@ -86,7 +87,8 @@ def photo_labels(
     try:
         with telemetry.span("cli.photo_labels", {"surface": "cli", "cli.command": "photo-labels"}):
             result = score_photo_labels(json.loads(file.read_text()))
-        console.print_json(data=result)
+        # Plain echo: the output is JSON for other programs, so no Rich coloring.
+        typer.echo(json.dumps(result, indent=2))
     except (ValueError, OSError) as exc:
         console.print(f"[red]error:[/red] {exc}")
         raise typer.Exit(code=2) from exc

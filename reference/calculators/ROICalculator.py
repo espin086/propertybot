@@ -6,17 +6,17 @@ import requests
 
 
 def lambda_handler(event, context):
-    
+
     # Inputs
     property_id = event["property_id"]
-    
+
     # COnnecting to client
     dynamodb = boto3.resource('dynamodb')
     s3 = boto3.resource('s3')
     table = dynamodb.Table('properties_enriched')
     response = table.get_item(Key={'property_id': property_id})
     property_info = response["Item"]['property_info']
-    
+
     # Retreiving details for investmentCalculator function
     address = property_info["address"]
     price = float(property_info["price"])
@@ -27,10 +27,10 @@ def lambda_handler(event, context):
     bedrooms = float(property_info["beds"])
     bathrooms =  float(property_info["baths"])
     water_garbage_lawn = 10 + 8.75 + 44.43
-    
+
     if sf == "unknown":
         sf = 1658
-    
+
     # Retrieving Rents details from rapid api
     address_string = address["line"] + ", " + address["city"] + ", " + address["state_code"]
     url = "https://realtymole-rental-estimate-v1.p.rapidapi.com/rentalPrice"
@@ -41,20 +41,20 @@ def lambda_handler(event, context):
         }
     response = requests.request("GET", url, headers=headers, params=querystring)
     rent = response.json()["rent"]
-    
+
     remodel_status = get_comprehend_data(property_id)['remodel_status']
-    
+
     print(remodel_status)
-    
+
     if remodel_status == "modern/remodeled":
         rehab = 0
-        
-    
+
+
     if remodel_status=="unknown" or remodel_status==None:
         remodel_status="old/dated"
-    
+
     if remodel_status=="old/dated":
-        
+
         request = {
             "Property Dimensions":{
                 "Square Feet":sf,
@@ -124,10 +124,10 @@ def lambda_handler(event, context):
               }
           }
         }
-        
-    
+
+
     if remodel_status=='destroyed/mess':
-        
+
         request = {
             "Property Dimensions":{
                 "Square Feet":sf,
@@ -197,30 +197,30 @@ def lambda_handler(event, context):
                 }
             }
         }
-    
+
     if remodel_status != "modern/remodeled":
         meta_description = property_info["description_metadata"]
         to_change = []
         for i in meta_description:
             if i[:3] in ["new", "old"]:
                 to_change.append(i)
-                
-        
+
+
         for i in to_change:
             if i[4:] in ['forced air', 'central air', 'air_cond', 'a/c', 'ac']:
                 if i[:3] == "new":
                     request["Needed Repairs"]["HVAC"]["Forced Air System"] = False
                 if i[:3] == "old":
                     request["Needed Repairs"]["HVAC"]["Forced Air System"] = True
-    
+
         url = "https://YOUR-API-ID.execute-api.us-east-1.amazonaws.com/prod"
         res = requests.request("POST", url, data=json.dumps(request))
         rehab = res.json()['body']['Total Cost']
         rehab_res = res
-        
+
     else:
         rehab_res = {}
-        
+
 
     # zwsid = "YOUR_ZWSID"
     # url = f"https://www.zillow.com/webservice/GetSearchResults.htm?zws-id={zwsid}&address={address['line']}&citystatezip={address['postal_code']}"
@@ -230,7 +230,7 @@ def lambda_handler(event, context):
     # except:
     #     after_repair = 300000
     after_repair = None
-    
+
 
     if bedrooms > 5:
         bedrooms = 5
@@ -244,7 +244,7 @@ def lambda_handler(event, context):
                 after_repair = int(row[2])
     except:
         after_repair = None
-    
+
     if not after_repair:
         avg = 0
         l = 0
@@ -255,7 +255,7 @@ def lambda_handler(event, context):
                 l+=1
         avg = avg/l
         after_repair = avg
-    
+
     req = {
       "propertyAddress": address_string,
       "purchasePrice": price,
@@ -277,10 +277,9 @@ def lambda_handler(event, context):
       "loanAmount": int(price*0.75),
       "closingCost": 6
     }
-    
+
     url = "https://YOUR-API-ID.execute-api.us-east-1.amazonaws.com/prod/"
     res = requests.request("POST", url, data=json.dumps(req)).json()
     res["body"]["RehabCosts"] = rehab_res.json()
-    
+
     return res
-    

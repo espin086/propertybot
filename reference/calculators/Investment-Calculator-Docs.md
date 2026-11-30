@@ -4,7 +4,7 @@ Following is the documentation for the investment calculator lambda function con
 
 # Key Takeouts
 
-The summary page will consist of a section named Summary of returns, which should be the key takeout since that sums all the calculations up in two 
+The summary page will consist of a section named Summary of returns, which should be the key takeout since that sums all the calculations up in two
 three different results, which then can be further processed for calculations.
 
 # Usage Of Parameters To Be Given In Post Request
@@ -44,10 +44,10 @@ with the input given below, and you should recieve the response. Postman is reco
 Give the input as raw json in the body.
 
 - Go to postman and select POST option and enter the url above.
-- Go to the `Body` catagory and select `raw` feild. 
+- Go to the `Body` catagory and select `raw` feild.
 - Enter the suitable Input and send the request.
 
-# Sample 
+# Sample
 
 ## Input 01
 

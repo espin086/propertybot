@@ -11,7 +11,7 @@ def merging_properties_with_zipcode(city, med_listing):
     properties_raw['ZIP'] = properties_raw['ZIP'].apply(str)
     zip_code_data['ZipCode'] = zip_code_data['ZipCode'].apply(str)
     zip_code_data['income_16'] = zip_code_data['income_16'].apply(float)
-    zip_code_data['population_16'] = zip_code_data['population_16'].apply(int) 
+    zip_code_data['population_16'] = zip_code_data['population_16'].apply(int)
     merged = properties_raw.merge(zip_code_data, how='left', left_on = 'ZIP', right_on='ZipCode')
     merged = merged.loc[merged['population_16'] > 10000]
     merged = merged.loc[merged['population_growth'] > 0]
@@ -32,11 +32,11 @@ def main(city):
     mortgage_payment = []
     for price in merged['PRICE']:
         mortgage_payment.append(mortgage_payment_calculator.monthly_payment(price, int_rate=0.06, years=15))
-    
+
     payment = pd.DataFrame({'mortgage_payment': mortgage_payment})
     print(payment)
-    
-    
+
+
 
     #saving to Google cloud
     utilities.pd_df_to_gcs(df=merged, bucket='propertybot/properties/the_axe', csv_name='{0}.csv'.format(city))
@@ -46,5 +46,3 @@ def main(city):
 if __name__ == "__main__":
     city = 'memphis'
     main(city=city)
-
-

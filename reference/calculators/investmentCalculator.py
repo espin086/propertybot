@@ -23,17 +23,17 @@ def lambda_handler(event, context):
         interest_rate = float(event["interestRate"])
         loan_amount = float(event["loanAmount"])
         closing_cost = float(event["closingCost"])
-    
+
     except Exception as e:
         return {
         'statusCode': 400,
         'body': json.dumps(f"The data posted is either Invalid or Incomplete. Error : {e}")
     }
 
-    
+
     closing_cost = closing_cost*purchase_price/100
-    
-    
+
+
     brrrr_method_analyser = {}
     brrrr_summary_returns_after_fixed = {}
     brrrr_summary_returns_after_maintenance = {}
@@ -46,8 +46,8 @@ def lambda_handler(event, context):
     leverage_method_analyser = {}
     leverage_summary_returns_after_fixed = {}
     leverage_summary_returns_after_maintenance = {}
-    
-    
+
+
     property_information["propertyAdress"] = property_address
     property_information["purchasePrice"] = purchase_price
     property_information["numOfBathrooms"] = num_of_bathrooms
@@ -62,8 +62,8 @@ def lambda_handler(event, context):
     property_information["annualManagementFee"] = management_fee*rent_amount*12/100
     property_information["afterRepair"] = after_repair
     property_information["fullRehabRepair"] = full_rehab_repair
-    
-    
+
+
     brrrr_cash_flow["loanAmount"] = after_repair * 0.75
     brrrr_cash_flow["interestRate"] = interest_rate
     brrrr_cash_flow["loanTerm"] = loan_term
@@ -74,8 +74,8 @@ def lambda_handler(event, context):
     brrrr_cash_flow["monthlyManagementFee"] = management_fee / 12
 
 
-    
-    
+
+
     brrrr_method_analyser["afterRepair"] = after_repair
     brrrr_method_analyser["purchasePrice"] = purchase_price
     brrrr_method_analyser["closingCost"] = closing_cost
@@ -88,9 +88,9 @@ def lambda_handler(event, context):
     brrrr_method_analyser["principalAndInterest"] = brrrr_cash_flow["monthyPrincipalAndInterest"]*12
     brrrr_method_analyser["netExpenses"] = property_taxes + insurance + water_garbage_lawn + management_fee + brrrr_method_analyser["principalAndInterest"]
     brrrr_method_analyser["fullRehabRepair"] = full_rehab_repair
-    
-    
-        
+
+
+
     brrrr_summary_returns_after_fixed["annualGrossIncome"] = brrrr_method_analyser["grossRents"]-brrrr_method_analyser["netExpenses"]
     brrrr_summary_returns_after_fixed["monthlyGrossIncome"] = brrrr_summary_returns_after_fixed["annualGrossIncome"] / 12
     brrrr_summary_returns_after_fixed["purchaseRehabClosing"] = brrrr_method_analyser["totalCashOutlay"]+full_rehab_repair
@@ -100,8 +100,8 @@ def lambda_handler(event, context):
         brrrr_summary_returns_after_fixed["annualCashOnCashReturn"] = "INFINITE"
     else:
         brrrr_summary_returns_after_fixed["annualCashOnCashReturn"] = brrrr_summary_returns_after_fixed["annualGrossIncome"] / brrrr_summary_returns_after_fixed["cashLeft"]*100
-    
-    
+
+
     brrrr_summary_returns_after_maintenance["annualVacancyExpense"] = property_information["annualVacancyExpense"]
     brrrr_summary_returns_after_maintenance["annualMaintananceExpense"] = property_information["annualMaintananceExpense"]
     brrrr_summary_returns_after_maintenance["annualNetIncome"] = brrrr_summary_returns_after_fixed["annualGrossIncome"] - property_information["annualMaintananceExpense"] - property_information["annualVacancyExpense"]
@@ -110,10 +110,10 @@ def lambda_handler(event, context):
         brrrr_summary_returns_after_maintenance["annualCashOnCashReturn"] = "INFINITE"
     else:
         brrrr_summary_returns_after_maintenance["annualCashOnCashReturn"] = brrrr_summary_returns_after_maintenance["annualNetIncome"]/brrrr_summary_returns_after_fixed["cashLeft"]*100
-    
-    
+
+
     closing_cost = 1500
-    
+
     cash_purchase_cap_rate["purchasePrice"] = purchase_price
     cash_purchase_cap_rate["closingCost"] = closing_cost
     cash_purchase_cap_rate["totalCashOutlay"] = purchase_price+closing_cost
@@ -123,22 +123,22 @@ def lambda_handler(event, context):
     cash_purchase_cap_rate["waterGarbageLawn"] = water_garbage_lawn
     cash_purchase_cap_rate["managementFee"] = management_fee
     cash_purchase_cap_rate["netExpenses"] = property_taxes + insurance + water_garbage_lawn + management_fee
-    
-    
+
+
     cash_purchase_summary_after_fixed["annualGrossIncome"] = cash_purchase_cap_rate["grossRents"]-cash_purchase_cap_rate["netExpenses"]
     cash_purchase_summary_after_fixed["monthlyGrossIncome"] = cash_purchase_summary_after_fixed["annualGrossIncome"] / 12
     cash_purchase_summary_after_fixed["annualGrossReturns"] = cash_purchase_summary_after_fixed["annualGrossIncome"] * 100 / purchase_price
-    
-    
-    
+
+
+
     cash_purchase_summary_after_maintanance["annualVacancyExpense"] = property_information["annualVacancyExpense"]
     cash_purchase_summary_after_maintanance["annualMaintananceExpense"] = property_information["annualMaintananceExpense"]
     cash_purchase_summary_after_maintanance["annualVacancyExpense"] = property_information["annualVacancyExpense"]
     cash_purchase_summary_after_maintanance["annualNetIncome"] = cash_purchase_summary_after_fixed["annualGrossIncome"] - property_information["annualMaintananceExpense"] - property_information["annualVacancyExpense"]
     cash_purchase_summary_after_maintanance["monthlyNetIncome"] = cash_purchase_summary_after_maintanance["annualNetIncome"] /12
     cash_purchase_summary_after_maintanance["annualCashOnCashReturn"] = cash_purchase_summary_after_maintanance["annualNetIncome"]/cash_purchase_cap_rate["totalCashOutlay"]*100
-    
-    
+
+
     leverage_cash_flow["loanAmount"] = loan_amount
     leverage_cash_flow["interestRate"] = interest_rate
     leverage_cash_flow["loanTerm"] = loan_term
@@ -147,7 +147,7 @@ def lambda_handler(event, context):
     leverage_cash_flow["monthlyInsurance"] = insurance / 12
     leverage_cash_flow["monthlyWaterGarbageLawn"] = water_garbage_lawn / 12
     leverage_cash_flow["monthlyManagementFee"] = management_fee / 12
-    
+
     leverage_method_analyser["loanAmount"] = loan_amount
     leverage_method_analyser["purchasePrice"] = purchase_price
     leverage_method_analyser["escrowFees"] = 1500
@@ -161,31 +161,31 @@ def lambda_handler(event, context):
     leverage_method_analyser["principalAndInterest"] = leverage_cash_flow["monthyPrincipalAndInterest"]*12
     leverage_method_analyser["netExpenses"] = property_taxes + insurance + water_garbage_lawn + management_fee + leverage_method_analyser["principalAndInterest"]
 
-    
+
     leverage_summary_returns_after_fixed["annualGrossIncome"] = leverage_method_analyser["grossRents"]-leverage_method_analyser["netExpenses"]
     leverage_summary_returns_after_fixed["monthlyGrossIncome"] = leverage_summary_returns_after_fixed["annualGrossIncome"] / 12
     leverage_summary_returns_after_fixed["annualGrossReturn"] = leverage_summary_returns_after_fixed["annualGrossIncome"]/leverage_method_analyser["downPayment"]*100
-    
-    
-        
+
+
+
     leverage_summary_returns_after_maintenance["annualVacancyExpense"] = property_information["annualVacancyExpense"]
     leverage_summary_returns_after_maintenance["annualMaintananceExpense"] = property_information["annualMaintananceExpense"]
     leverage_summary_returns_after_maintenance["annualNetIncome"] = leverage_summary_returns_after_fixed["annualGrossIncome"] - property_information["annualMaintananceExpense"] - property_information["annualVacancyExpense"]
     leverage_summary_returns_after_maintenance["monthlyNetIncome"] = leverage_summary_returns_after_maintenance["annualNetIncome"] /12
     leverage_summary_returns_after_maintenance["annualCashOnCashReturn"] = leverage_summary_returns_after_maintenance["annualNetIncome"]/leverage_method_analyser["downPayment"]*100
-    
+
     summary_of_returns = {}
-    
-    summary_of_returns["CashPurchaseGrossMonthlyIncome"] = cash_purchase_summary_after_fixed["monthlyGrossIncome"]  
+
+    summary_of_returns["CashPurchaseGrossMonthlyIncome"] = cash_purchase_summary_after_fixed["monthlyGrossIncome"]
     summary_of_returns["CashPurchaseGrossReturns"] = cash_purchase_summary_after_fixed["annualGrossReturns"]
-    
-    summary_of_returns["BRRRRMethodGrossMonthlyIncome"] = brrrr_summary_returns_after_fixed["monthlyGrossIncome"] 
+
+    summary_of_returns["BRRRRMethodGrossMonthlyIncome"] = brrrr_summary_returns_after_fixed["monthlyGrossIncome"]
     summary_of_returns["BRRRRMethodGrossReturns"] = brrrr_summary_returns_after_fixed["annualCashOnCashReturn"]
-    
+
     summary_of_returns["FixAndFlipProfitPotential"] = after_repair - full_rehab_repair - brrrr_method_analyser["totalCashOutlay"]
     summary_of_returns["FixAndFlipProfitPotentialReturns"] = summary_of_returns["FixAndFlipProfitPotential"]/(full_rehab_repair + brrrr_method_analyser["totalCashOutlay"]) * 100
-    
-    
+
+
     result = {
         "summaryPage" : {
             "PropertyInformation" : property_information,
@@ -200,7 +200,7 @@ def lambda_handler(event, context):
         "CashPurchasePage" : {
             "CapRateAnalyser" : cash_purchase_cap_rate,
             "SummaryOfReturnsAfterFixedCosts" : cash_purchase_summary_after_fixed,
-            "SummaryOfReturnsWithMaintananceAndVacancy" : cash_purchase_summary_after_maintanance   
+            "SummaryOfReturnsWithMaintananceAndVacancy" : cash_purchase_summary_after_maintanance
         },
         "LeveragePage" : {
             "MethodAnalyser" : leverage_method_analyser,
@@ -209,9 +209,9 @@ def lambda_handler(event, context):
             "cashFlow" : leverage_cash_flow
         }
     }
-    
+
     print(result)
-    
+
     return {
         'statusCode': 200,
         'body': result

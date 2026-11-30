@@ -112,6 +112,10 @@ def test_quickstart_stages_and_proof_commands() -> None:
         assert last_block[0] == "text" and last_block[1].strip(), title
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
     assert "quickstart:" in ci
-    for command in ("python scripts/rename.py my-project", "my-project hello JJ", "/healthz"):
+    for command in (
+        "uv sync --locked --all-extras",
+        "propertybot analyze examples/listing.json",
+        "/healthz",
+    ):
         assert command in text and command in ci, command
     assert (ROOT / "scripts" / "rename.py").exists()

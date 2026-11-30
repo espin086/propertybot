@@ -29,7 +29,7 @@ def fifty_percent_rule(monthly_mortgage, expected_rent):
 
 	Expected Cashflow: {0}
 
-	Assuming the following: 
+	Assuming the following:
 		Expected Rent: {1}
 		Monthly mortgage: principal & interest = {2}
 		All other expenses = 50 pct of expected rent
@@ -43,4 +43,3 @@ if __name__ == '__main__':
 	expected_rent = int(sys.argv[2])
 
 	fifty_percent_rule(monthly_mortgage=monthly_mortgage, expected_rent=expected_rent)
-

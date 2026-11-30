@@ -14,7 +14,7 @@ def location_inputs(state):
 	LOCATION INPUT
 	----------------------------------
 
-	You choose the assumptions from: {0} 
+	You choose the assumptions from: {0}
 
 	This implies the following:
 
@@ -27,7 +27,7 @@ def location_inputs(state):
 			city_state_inputs['vacancy_rates'],
 			city_state_inputs['growth']
 			)
-	)	
+	)
 	return city_state_inputs
 
 def financing_inputs(type_of_financing):
