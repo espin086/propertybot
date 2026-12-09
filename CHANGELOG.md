@@ -26,6 +26,10 @@ PyPI publishes that version (see `docs/RELEASING.md`).
   `docs/TUI.md`.
 - Tracing: one `tui.<action>` span per terminal UI action; `tui` is a new `surface` label on the metrics.
 
+### Changed
+
+- README rewritten value first: why it matters, what you can do with it, then setup (#8).
+
 ### Fixed
 
 - The coverage badge publishes on its first run: the job clears the new `badges` branch with `git rm --force`.
