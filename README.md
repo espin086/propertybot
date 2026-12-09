@@ -2,7 +2,7 @@
   <img src="docs/assets/banner.svg" alt="propertybot: repair cost and rental returns for a listed home" width="100%">
 </p>
 
-**Tells a rental investor what a listed home will cost to repair and what it returns as a cash purchase, a loan, a BRRRR deal or a flip, from the listing data alone.**
+**Tells a rental investor what a listed home will cost to repair and what it returns as a cash purchase, loan, BRRRR deal or flip, given a rent and resale estimate.**
 
 [![CI](https://github.com/espin086/propertybot/actions/workflows/ci.yml/badge.svg)](https://github.com/espin086/propertybot/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fespin086%2Fpropertybot%2Fbadges%2Fcoverage.json)](https://github.com/espin086/propertybot/actions/workflows/ci.yml)
@@ -13,9 +13,10 @@
 
 A rental investor reading listings has two questions the listing does not answer: what will this
 house cost to fix, and what does it return after that. Answering them by hand takes a walkthrough,
-a contractor quote and a spreadsheet for every house, so most listings never get looked at.
-PropertyBot answers both from the listing data in one command, so an investor can screen a long
-list of homes and visit only the ones whose numbers work.
+a contractor quote and a spreadsheet for every house, so many listings never get looked at.
+PropertyBot answers both in one command from the listing's size, condition and price plus your
+rent and resale-value estimates, so an investor can check each listing in seconds and visit only
+the ones whose numbers work.
 
 ## What you can do with it
 
@@ -23,9 +24,9 @@ list of homes and visit only the ones whose numbers work.
 |---|---|
 | Know what a house will cost to fix | A priced repair list built from the home's size, bathroom count and condition, plus the repairs it could not price |
 | Compare buying strategies on one house | Returns for a cash purchase, a loan, a BRRRR deal and a fix and flip, side by side |
-| Judge the condition from listing photos | Per-room feature scores from photo labels, where a negative score means the feature looked worn |
+| Score the condition shown in listing photos | Per-room feature scores from the photo tags you supply, where a negative score means the feature looked worn |
 | Plug the numbers into your own tools | One library offered four ways: a command line, an HTTP API, an MCP server that AI assistants can call, and a terminal app |
-| Trust the math | Calculators ported from the 2022 product and tested against its documented worked examples |
+| Trust the math | Calculators ported from the 2022 product and tested against its documented worked examples, with the known quirks listed under Status and roadmap |
 
 ## See it in action
 
@@ -37,7 +38,7 @@ For the made-up listing in `examples/` (60,000 dollars, 1,000 square feet, one b
 | Rehab cost | 16,740 from 8 priced repairs; 3 more repairs are named as unpriced |
 | Cash purchase | 943.90 a month before vacancy and maintenance, 16.3% cash-on-cash after them |
 | Leverage (75% loan) | 18,000 down, 613.84 a month net, 40.9% cash-on-cash |
-| BRRRR | all-in 80,340, refinance loan 82,500, so no cash is left in the deal |
+| BRRRR | all-in 80,340, refinance loan 82,500, so the refinance returns 2,160 more than the deal cost |
 | Fix and flip | 29,660 profit, a 36.9% return |
 
 `propertybot photo-labels examples/photos.json` scores photo tags by room:
@@ -113,6 +114,12 @@ Known behaviors the port keeps on purpose, so its numbers match the 2022 service
 - The default utilities figure is a monthly amount used as a yearly one.
 - The condition is one label for the whole home. The room scores are computed but never feed the
   repair list, so a home with a new kitchen and a ruined bathroom is priced the same as the reverse.
+- A listing with no size uses a default of 1,658 square feet in code, while the documentation says
+  1,678. The code value is used.
+
+Next: nothing is planned beyond the open issue that rewrote this README
+([#8](https://github.com/espin086/propertybot/issues/8)); the unreleased version is waiting on a
+first release (see [Releasing](docs/RELEASING.md)).
 
 ## For developers
 

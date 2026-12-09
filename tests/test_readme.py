@@ -53,6 +53,13 @@ def test_sections_follow_the_readme_standard() -> None:
     assert (ROOT / "docs" / "README-STANDARD.md").exists()
 
 
+def test_value_sentence_is_short_and_readme_has_no_em_dash() -> None:
+    sentence = re.search(r"^\*\*(Tells a rental investor[^\n]*)\*\*$", README, re.M)
+    assert sentence, "the bold value sentence is missing"
+    assert len(sentence.group(1).split()) < 35
+    assert "\u2014" not in README
+
+
 def test_every_workflow_badge_has_a_workflow() -> None:
     head, _ = _split()
     seen = set()
