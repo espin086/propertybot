@@ -3,7 +3,9 @@
 All notable changes to this project are recorded here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [SemVer](https://semver.org/). A push to `main` whose version is not yet on
-PyPI publishes that version (see `docs/RELEASING.md`).
+PyPI publishes that version (see `docs/RELEASING.md`). No version below has been published yet:
+there is no PyPI release and no tag, so `0.1.0` and `0.2.0` are version numbers in the repository
+history only.
 
 ## [Unreleased]
 
@@ -25,6 +27,10 @@ PyPI publishes that version (see `docs/RELEASING.md`).
   tested to a 4.5 to 1 contrast ratio. Layout rules in `tui/app.tcss`. Practices and the color table in
   `docs/TUI.md`.
 - Tracing: one `tui.<action>` span per terminal UI action; `tui` is a new `surface` label on the metrics.
+
+### Changed
+
+- README rewritten value first: why it matters, what you can do with it, then setup (#8).
 
 ### Fixed
 
